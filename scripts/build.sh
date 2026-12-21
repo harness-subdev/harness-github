@@ -8,7 +8,7 @@ if [[ "${GITHUB_REF_TYPE:-}" == tag ]]; then
   [[ "$GITHUB_REF_NAME" == "v$version" ]] || { echo "Tag/version mismatch" >&2; exit 1; }
   [[ "$(git rev-parse "refs/tags/$GITHUB_REF_NAME^{commit}")" == "$sha" ]] || { echo "Tag/commit mismatch" >&2; exit 1; }
 fi
-# ponytail: release versions are edited in a reviewed PR; no custom bump engine.
+# release versions are edited in a reviewed PR; no custom bump engine.
 [[ -z "$(git status --porcelain --untracked-files=no)" ]] || { echo 'Commit tracked changes before packaging' >&2; exit 1; }
 name="harness-github-$version-${sha:0:12}"
 mkdir -p dist
