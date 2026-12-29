@@ -58,4 +58,4 @@ jobs:
           sha256sum -c *.sha256
           tar -xOf ./*.tar.gz ./release-notes.md > notes.md
           # Existing drafts/releases fail closed; never replace published assets.
-          gh release create "$TAG" ./*.tar.gz ./*.sha256 --verify-tag --title "harness-github $TAG" --notes-file notes.md
+          gh release create "$TAG" ./*.tar.gz ./*.sha256 --verify-tag --title "$TAG" --notes-file notes.md
