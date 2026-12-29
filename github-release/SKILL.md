@@ -43,4 +43,4 @@ Resume a partial draft only for the same version/commit with verified existing a
 
 ## Return evidence
 
-Use `verification-before-completion`. Return repository, version source/policy, operation, intended and candidate/published SHA, run/attempt/status URLs, version PR/tag/release links, shipped contents, verification and remaining action. Preparation stops at its requested deliverable. Report missing build or permission evidence to the caller without starting cross-domain loops or silently scheduling monitoring.
+Use `workflow-verify`. Return repository, version source/policy, operation, intended and candidate/published SHA, run/attempt/status URLs, version PR/tag/release links, shipped contents, verification and remaining action. Preparation stops at its requested deliverable. Report missing build or permission evidence to the caller without starting cross-domain loops or silently scheduling monitoring.

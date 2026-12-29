@@ -12,7 +12,7 @@ GitHub 저장소 작업을 위한 Codex 스킬입니다. 복합 작업은 `githu
 | [github-build](github-build/SKILL.md) | GitHub Actions 빌드 설정·운영·산출물 검증 |
 | [github-release](github-release/SKILL.md) | 버전 준비·릴리스 설정·발행·복구 |
 
-각 스킬 폴더를 사용자 스킬 디렉터리에 설치합니다. 공통 리뷰와 구현·Git 도구는 [harness-global](https://github.com/harness-subdev/harness-global)의 `code-review`, `git-commit`, `systematic-debugging`, `test-driven-development`, `brainstorming`, `writing-plans`, `implement`, `subagent-driven-development`, `using-git-worktrees`, `resolving-merge-conflicts`, `verification-before-completion`을 재사용합니다. 스킬의 상대 경로는 설치 후 같은 스킬 루트에 배치된 공통 스킬을 가리킵니다.
+각 스킬 폴더를 사용자 스킬 디렉터리에 설치합니다. 공통 리뷰와 구현·Git 도구는 [harness-global](https://github.com/harness-subdev/harness-global)의 `code-review`, `git-commit`, `code-debug`, `code-tdd`, `design-brainstorm`, `workflow-plan`, `code-implement`, `workflow-subagent`, `git-worktree`, `git-conflict-resolve`, `workflow-verify`를 재사용합니다. 공통 스킬도 같은 경로에 설치합니다. 저장소를 오가는 링크는 각 저장소의 문서를 가리킵니다.
 
 - 일반 프로젝트 push: `github-remote-push`
 - UI34521 프로젝트 게시: `github-remote-push --front`
@@ -47,7 +47,7 @@ flowchart TD
     workflow -.-> common["harness-global 공통 스킬<br/>설계 · 구현 · 리뷰 · Git · 검증"]
 ```
 
-인계에는 작업 범위, 저장소·브랜치·정확한 리비전, 기존 승인 범위, 근거와 기대 결과를 함께 전달합니다. 공통 구현은 `brainstorming` → `writing-plans` → `implement` 또는 `subagent-driven-development`를 재사용하고, 최종 완료 판단은 `verification-before-completion`의 검증 근거를 따릅니다.
+인계에는 작업 범위, 저장소·브랜치·정확한 리비전, 기존 승인 범위, 근거와 기대 결과를 함께 전달합니다. 공통 구현은 `design-brainstorm` → `workflow-plan` → `code-implement` 또는 `workflow-subagent`를 재사용하고, 최종 완료 판단은 `workflow-verify`의 검증 근거를 따릅니다.
 
 ## 오케스트레이션 워크플로우
 
@@ -65,12 +65,12 @@ flowchart TD
     publish --> build["github-build<br/>새 SHA의 기존 Actions 실행 확인"]
     build --> result{"빌드 결과"}
     result -->|성공| refresh["github-pr<br/>PR 설명 · 허용된 답변과 해결 상태 갱신"]
-    result -->|수정 가능한 실패| diagnose["systematic-debugging<br/>로그와 원인 확인"]
+    result -->|수정 가능한 실패| diagnose["code-debug<br/>로그와 원인 확인"]
     diagnose --> implement
     result -->|접근 · 승인 · 반복 실패로 차단| blocked["근거와 필요한 조치 보고"]
     refresh --> remaining{"조치할 피드백이 남았는가?"}
     remaining -->|예| inspect
-    remaining -->|아니오| verify["verification-before-completion<br/>현재 SHA와 결과 확인 · 완료 보고"]
+    remaining -->|아니오| verify["workflow-verify<br/>현재 SHA와 결과 확인 · 완료 보고"]
     actionable -->|아니오| disposition["판단 근거와 남은 조치 정리"]
     disposition --> verify
 ```
@@ -105,7 +105,7 @@ flowchart TD
 
 ## 빌드와 버전 관리
 
-`VERSION`이 저장소 전체의 단일 버전이며 현재 버전은 `0.1.1`입니다. Git과 Node.js 24 환경에서 다음 명령을 사용합니다.
+`VERSION`이 저장소 전체의 단일 버전이며 현재 버전은 `0.1.2`입니다. Git과 Node.js 24 환경에서 다음 명령을 사용합니다.
 
 ```sh
 node --test scripts/*.test.mjs
