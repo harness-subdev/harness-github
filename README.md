@@ -105,7 +105,7 @@ flowchart TD
 
 ## 빌드와 버전 관리
 
-`VERSION`이 저장소 전체의 단일 버전이며 현재 버전은 `0.1.1`입니다. Git과 Node.js 24 환경에서 다음 명령을 사용합니다.
+`VERSION`이 저장소 전체의 단일 버전이며 현재 버전은 `0.1.2`입니다. Git과 Node.js 24 환경에서 다음 명령을 사용합니다.
 
 ```sh
 node --test scripts/*.test.mjs
